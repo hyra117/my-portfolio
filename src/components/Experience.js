@@ -22,7 +22,7 @@ const rawExperiences = [
     roleEn: "IT Programmer",
     typeId: "Full-time",
     typeEn: "Full-time",
-    company: "PT Reycom Document Solution · Tambun, Bekasi",
+    company: "PT Reycom Document Solution · Bekasi",
     dateId: "2026 - Sekarang",
     dateEn: "2026 - Present",
     mark: "RDS",
