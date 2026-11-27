@@ -18,6 +18,26 @@ const cardVariants = {
 
 const rawExperiences = [
   {
+    roleId: "IT Programmer",
+    roleEn: "IT Programmer",
+    typeId: "Full-time",
+    typeEn: "Full-time",
+    company: "PT Reycom Document Solution · Tambun, Bekasi",
+    dateId: "2026 - Sekarang",
+    dateEn: "2026 - Present",
+    mark: "RDS",
+    pointsId: [
+      "Mengembangkan aplikasi desktop berbasis .NET C# untuk otomatisasi pembuatan dokumen PDF.",
+      "Mengolah data Excel dan TXT serta mengimplementasikan fitur sequence number, barcode, dan QR Code.",
+      "Menganalisis kebutuhan user dan mengimplementasikan template dokumen ke dalam sistem sesuai spesifikasi.",
+    ],
+    pointsEn: [
+      "Developed .NET C#-based desktop applications to automate PDF document generation.",
+      "Processed Excel and TXT data and implemented sequence number, barcode, and QR Code features.",
+      "Analyzed user requirements and implemented document templates into the system according to specifications.",
+    ],
+  },
+  {
     roleId: "IT Governance Officer",
     roleEn: "IT Governance Officer",
     typeId: "Kontrak",
@@ -38,11 +58,31 @@ const rawExperiences = [
     ],
   },
   {
+    roleId: "Frontend Developer",
+    roleEn: "Frontend Developer",
+    typeId: "Magang",
+    typeEn: "Internship",
+    company: "PT Bank Negara Indonesia (Persero) Tbk · Jakarta Barat",
+    dateId: "Jan 2026 - Mar 2026",
+    dateEn: "Jan 2026 - Mar 2026",
+    mark: "BNI",
+    pointsId: [
+      "Mengembangkan dan menyempurnakan antarmuka pengguna (UI) aplikasi web internal menggunakan Next.js, memperbaiki kendala fungsional, serta mengintegrasikan pembaruan kode terbaru dari GitLab agar aplikasi tetap berfungsi sesuai kebutuhan sistem.",
+      "Mengintegrasikan dan menguji REST API menggunakan Swagger dan Postman untuk mendukung komunikasi data antara frontend dan backend.",
+      "Mendokumentasikan hasil unit testing dengan mengidentifikasi kesesuaian maupun ketidaksesuaian fungsi terhadap kebutuhan sistem.",
+    ],
+    pointsEn: [
+      "Enhanced the user interface (UI) of an internal web application using Next.js, resolved functional issues, and incorporated the latest code updates from GitLab to maintain application functionality and alignment with system requirements.",
+      "Integrated and tested REST APIs using Swagger and Postman to support frontend-backend data communication.",
+      "Documented unit testing results, identifying functional compliance and discrepancies against system requirements.",
+    ],
+  },
+  {
     roleId: "IT Governance & System Development",
     roleEn: "IT Governance & System Development",
     typeId: "Magang",
     typeEn: "Internship",
-    company: "PTP Non Petikemas · Pelindo Group",
+    company: "PTP Non Petikemas (Pelindo Group) · Jakarta Utara",
     dateId: "Jan 2025 - Jan 2026",
     dateEn: "Jan 2025 - Jan 2026",
     mark: "PTP",
@@ -62,7 +102,7 @@ const rawExperiences = [
     roleEn: "System Analyst · MSIB Batch 5",
     typeId: "Magang",
     typeEn: "Internship",
-    company: "PT Kalbe Farma Tbk",
+    company: "PT Kalbe Farma Tbk · Cikarang",
     dateId: "Feb 2024 - Jun 2024",
     dateEn: "Feb 2024 - Jun 2024",
     mark: "KF",
@@ -80,7 +120,7 @@ const rawExperiences = [
     roleEn: "Full Stack Developer",
     typeId: "Magang",
     typeEn: "Internship",
-    company: "BPTI UHAMKA",
+    company: "BPTI UHAMKA · Jakarta Timur",
     dateId: "Apr 2023 - Jul 2023",
     dateEn: "Apr 2023 - Jul 2023",
     mark: "BPTI",
@@ -94,6 +134,12 @@ const rawExperiences = [
     ],
   },
 ];
+
+const statusClassMap = {
+  Kontrak: "contract",
+  Contract: "contract",
+  "Full-time": "fulltime",
+};
 
 export default function Experience() {
   const { lang, t } = useLanguage();
@@ -111,6 +157,7 @@ export default function Experience() {
             const type = lang === "en" ? exp.typeEn : exp.typeId;
             const date = lang === "en" ? exp.dateEn : exp.dateId;
             const points = lang === "en" ? exp.pointsEn : exp.pointsId;
+            const statusClass = statusClassMap[type] || "internship";
 
             return (
               <motion.article
@@ -135,7 +182,7 @@ export default function Experience() {
                   </div>
 
                   <div className="experience-side-meta">
-                    <span className={`experience-status ${type === "Kontrak" || type === "Contract" ? "contract" : "internship"}`}>
+                    <span className={`experience-status ${statusClass}`}>
                       {type}
                     </span>
                     <span className="date">{date}</span>
@@ -145,8 +192,8 @@ export default function Experience() {
                 <div className="experience-card-body">
                   <div className="experience-divider" />
                   <ul className="experience-points">
-                    {points.map((point, pIdx) => (
-                      <li key={pIdx}>{point}</li>
+                    {points.map((point) => (
+                      <li key={point}>{point}</li>
                     ))}
                   </ul>
                 </div>

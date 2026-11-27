@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="petalGrad" x1="14" y1="8" x2="50" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffa6c9" />
+      <stop offset="55%" stop-color="#ff7aa8" />
+      <stop offset="100%" stop-color="#f06292" />
+    </linearGradient>
+    <radialGradient id="centerGrad" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#fff3a1" />
+      <stop offset="55%" stop-color="#ffd166" />
+      <stop offset="100%" stop-color="#ffa94d" />
+    </radialGradient>
+    <linearGradient id="starGrad" x1="46" y1="6" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff3a1" />
+      <stop offset="100%" stop-color="#ffbe55" />
+    </linearGradient>
+  </defs>
+
+  <!-- 5 plump cute petals centered around (32, 33) -->
+  <g transform="translate(32 33)">
+    <g transform="rotate(0)">
+      <ellipse cx="0" cy="-14.5" rx="10.2" ry="13.5" fill="url(#petalGrad)" />
+    </g>
+    <g transform="rotate(72)">
+      <ellipse cx="0" cy="-14.5" rx="10.2" ry="13.5" fill="url(#petalGrad)" />
+    </g>
+    <g transform="rotate(144)">
+      <ellipse cx="0" cy="-14.5" rx="10.2" ry="13.5" fill="url(#petalGrad)" />
+    </g>
+    <g transform="rotate(216)">
+      <ellipse cx="0" cy="-14.5" rx="10.2" ry="13.5" fill="url(#petalGrad)" />
+    </g>
+    <g transform="rotate(288)">
+      <ellipse cx="0" cy="-14.5" rx="10.2" ry="13.5" fill="url(#petalGrad)" />
+    </g>
+
+    <!-- Soft inner ring for depth -->
+    <circle cx="0" cy="0" r="10.5" fill="#ff6b9d" opacity="0.28" />
+    <!-- Sunny flower center -->
+    <circle cx="0" cy="0" r="9.2" fill="url(#centerGrad)" />
+    <!-- Cute glossy highlight -->
+    <ellipse cx="-2.8" cy="-3.2" rx="3.1" ry="1.8" transform="rotate(-30 -2.8 -3.2)" fill="#ffffff" opacity="0.72" />
+    <circle cx="2.6" cy="2.8" r="1.1" fill="#ffffff" opacity="0.45" />
+  </g>
+
+  <!-- Tiny cute sparkle star -->
+  <path
+    d="M53.5 5.5 L55.1 9.4 L59 11 L55.1 12.6 L53.5 16.5 L51.9 12.6 L48 11 L51.9 9.4 Z"
+    fill="url(#starGrad)"
+  />
+</svg>

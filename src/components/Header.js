@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Header.css";
 import { ArrowDown, Download, Eye, Sparkles, Code2, CheckCircle2, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -35,6 +35,17 @@ export default function Header({ onNavigate }) {
   };
 
   const activeCvFile = cvFiles[cvLang] || cvFiles.id;
+
+  useEffect(() => {
+    if (!showCvModal) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowCvModal(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showCvModal]);
 
   return (
     <header id="home" className="hero">
@@ -124,10 +135,10 @@ export default function Header({ onNavigate }) {
               <strong>3</strong><span><Code2 size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />{t.hero.statProjects}</span>
             </motion.div>
             <motion.div animate={{ y: [0, -6, 0], transition: { duration: 4.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" } }} whileHover={{ y: -6, scale: 1.03 }}>
-              <strong>4</strong><span><CheckCircle2 size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />{t.hero.statExp}</span>
+              <strong>6</strong><span><CheckCircle2 size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />{t.hero.statExp}</span>
             </motion.div>
             <motion.div animate={{ y: [0, -6, 0], transition: { duration: 5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" } }} whileHover={{ y: -6, scale: 1.03 }}>
-              <strong>21</strong><span><Sparkles size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />{t.hero.statSkills}</span>
+              <strong>27</strong><span><Sparkles size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />{t.hero.statSkills}</span>
             </motion.div>
           </motion.div>
         </div>
@@ -148,7 +159,6 @@ export default function Header({ onNavigate }) {
         {showCvModal && (
           <div
             className="modal-backdrop"
-            onClick={() => setShowCvModal(false)}
             style={{
               position: "fixed",
               top: "78px",
@@ -162,14 +172,30 @@ export default function Header({ onNavigate }) {
               alignItems: "center",
             }}
           >
+            <button
+              type="button"
+              aria-label="Tutup pratinjau CV"
+              onClick={() => setShowCvModal(false)}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                background: "transparent",
+                border: 0,
+                padding: 0,
+                cursor: "default",
+              }}
+            />
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
               className="modal-panel cv-modal-panel"
-              onClick={(e) => e.stopPropagation()}
               style={{
+                position: "relative",
+                zIndex: 1,
                 maxWidth: "880px",
                 width: "96%",
                 maxHeight: "calc(100vh - 140px)",
@@ -229,7 +255,12 @@ export default function Header({ onNavigate }) {
                     </button>
                   </div>
 
-                  <button onClick={() => setShowCvModal(false)} style={{ background: "none", border: 0, cursor: "pointer", color: "var(--muted)", padding: "4px" }}>
+                  <button
+                    type="button"
+                    aria-label="Tutup pratinjau CV"
+                    onClick={() => setShowCvModal(false)}
+                    style={{ background: "none", border: 0, cursor: "pointer", color: "var(--muted)", padding: "4px" }}
+                  >
                     <X size={20} />
                   </button>
                 </div>

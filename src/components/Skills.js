@@ -8,17 +8,17 @@ const groups = [
   {
     icon: Code2,
     title: "Programming & Development",
-    skills: ["PHP", "ASP.NET", "Laravel", "Django", "Next.js", "React.js", "TypeScript", "HTML/CSS", "Bootstrap", "Tailwind CSS"],
+    skills: ["PHP", "C#", "ASP.NET", "Laravel", "Django", "Next.js", "React.js", "TypeScript", "HTML/CSS", "Bootstrap", "Tailwind CSS"],
   },
   {
     icon: Database,
     title: "Database & Data",
-    skills: ["MySQL", "PostgreSQL", "Data Analysis"],
+    skills: ["MySQL", "PostgreSQL", "SQL Server", "Data Analysis"],
   },
   {
     icon: Wrench,
     title: "Tools & Software",
-    skills: ["GitLab", "GitHub", "VS Code", "PyCharm", "XAMPP", "Visio", "Draw.io"],
+    skills: ["GitLab", "GitHub", "VS Code", "Visual Studio", "PyCharm", "DBeaver", "XAMPP", "Visio", "Draw.io"],
   },
   {
     icon: ShieldCheck,
@@ -49,6 +49,7 @@ const itemVariants = {
 
 const skillLogos = {
   "PHP": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+  "C#": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
   "ASP.NET": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg",
   "Laravel": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg",
   "Django": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg",
@@ -60,11 +61,14 @@ const skillLogos = {
   "Tailwind CSS": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
   "MySQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
   "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+  "SQL Server": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg",
   "Data Analysis": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
   "GitLab": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg",
   "GitHub": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
   "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+  "Visual Studio": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg",
   "PyCharm": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg",
+  "DBeaver": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dbeaver/dbeaver-original.svg",
   "XAMPP": "https://cdn.simpleicons.org/xampp",
   "Draw.io": "https://cdn.simpleicons.org/diagramsdotnet/F08705",
   "Visio": "https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/microsoftvisio.svg",
